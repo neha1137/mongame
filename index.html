@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monastery Treasure Hunt</title>
+
+  <!-- Leaflet (Map) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+    defer
+  ></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      🏯 Monastery Quest
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-goto="home">Home</button>
+      <button class="nav-btn" data-goto="leaderboard">Leaderboard</button>
+      <button class="nav-btn" data-goto="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section id="home" class="screen active">
+      <div class="card">
+        <h1>Monastery Treasure Hunt</h1>
+        <p>Solve story clues, follow the map, and check in at sacred spots to uncover the hidden relic.</p>
+        <div class="actions">
+          <button id="btnStart" class="primary">📜 Start Adventure</button>
+          <button id="btnResume" class="ghost">⏯️ Resume</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="screen">
+      <div class="card">
+        <h2>Prologue</h2>
+        <p>
+          Long ago, a traveling monk safeguarded a relic across the monasteries of Sikkim.
+          Your task: read each riddle, reach the hinted place, and check in to reveal the next chapter.
+        </p>
+        <div class="actions">
+          <button id="btnBegin" class="primary">Begin Journey ▶️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clue -->
+    <section id="clue" class="screen">
+      <div class="card">
+        <div class="hud">
+          <span>Clue <span id="clueNumber">1</span>/<span id="clueTotal">3</span></span>
+          <span>⭐ Points: <span id="points">0</span></span>
+        </div>
+        <h3 id="clueTitle">Clue</h3>
+        <p id="clueText" class="clue-text"></p>
+
+        <div class="answer-row">
+          <input id="answerInput" type="text" placeholder="Type your answer…" />
+          <button id="submitAnswer" class="primary">Submit</button>
+        </div>
+
+        <details class="hint">
+          <summary>Need a hint?</summary>
+          <p id="hintText"></p>
+        </details>
+
+        <div class="actions">
+          <button id="toMap" class="ghost">🗺️ Show Map Hint</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map / Check-in -->
+    <section id="map" class="screen">
+      <div class="card">
+        <div class="hud">
+          <span id="mapPlace">Location</span>
+          <span>Radius: <span id="radiusMeters">300</span> m</span>
+        </div>
+        <div id="mapView"></div>
+        <p class="muted">
+          Tip: Enable location (GPS). On desktop, use the browser’s location prompt. On phone, open over HTTPS or VS Code Live Server.
+        </p>
+
+        <div class="actions">
+          <button id="btnCheckIn" class="primary">📍 Check In (GPS)</button>
+          <button id="btnNextClue" class="ghost">Next Clue ➜</button>
+        </div>
+
+        <div id="checkinStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- Victory -->
+    <section id="victory" class="screen">
+      <div class="card">
+        <h2>🎉 You Found the Relic!</h2>
+        <p>
+          The final seal opens and the monk’s relic is revealed. Your journey through the monasteries has restored the forgotten tale.
+        </p>
+        <p class="big">Final Score: <span id="finalPoints">0</span> ⭐</p>
+        <div class="actions">
+          <button id="btnPlayAgain" class="primary">Play Again</button>
+          <button class="ghost" data-goto="leaderboard">View Leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard (local demo) -->
+    <section id="leaderboard" class="screen">
+      <div class="card">
+        <h2>🏆 Leaderboard</h2>
+        <ol id="scoresList" class="scores"></ol>
+        <div class="actions">
+          <button class="ghost" data-goto="home">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="screen">
+      <div class="card">
+        <h2>⚙️ Settings</h2>
+        <label class="row">
+          <span>Check-in radius (meters)</span>
+          <input type="number" id="radiusInput" min="50" step="50" value="300" />
+        </label>
+        <div class="actions">
+          <button id="saveSettings" class="primary">Save</button>
+          <button class="ghost" data-goto="home">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© Monastery Quest</span>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
